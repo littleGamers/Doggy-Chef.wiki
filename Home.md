@@ -6,6 +6,32 @@
 * המרכיבים: מהירות, התאמה למתכון, תדירות נפילת הרכיבים.
 * ספר המתכונים: מצרכים שנאספו- ערך התחלתי הוא אפס כי טרם נאספו מצרכים בתחילת המשחק ע"י השחקן.
 
+### חישוב המאפיניים המספריים:
+* הכלב: מהירות הכלב היא קבועה עבור על שלבי המשחק, לא רצינו שיהיה איטי או מהיר מידי.
+
+  כרגע המהירות שבחרנו היא 6.5 שמשאירה איזון הוגן עבור כל השלבים במשחק.
+
+* המרכיבים: מהירות המרכיבים נקבעת ביחס לשחקן ולרמת הקושי של השלב.
+ המהירות נקבעה ע"פ הנוסחה הבאה:
+<div dir='ltr' lang='en'>
+
+         *                  -1 * (PlayerSpeed/2.5) * difficultyMultiplier
+         *                   
+         *                             ### Explanation: ### 
+         * -1 -> Because we want the ingredient to move downwards the Y axis.
+         * 
+         * (PlayerSpeed/2.5) -> The distance from the spawner to the player on the Y axis is 7.
+         *                      The distance between the bounds of the player's movement on the X axis is 17.5.
+         *                      So the ratio between the distances is 17.5/7 = 2.5.
+         *                      The base ingredient speed should be (PlayerSpeed/2.5) so that the player
+         *                      will be able to reach an ingredient on the other side of the screen.
+         *                      
+         * difficultyMultiplier -> Start from 1 to infinity.
+         *                         For each level we add (0.3 * levelNumber),
+         *                         since 0.3 is a reasonable upgrade for each level according to testing.
+         *                         For example: Level 0 -> 1.0, Level 1 -> 1.3, ...
+</div>
+
 ##  2) מיקומים:
 *  הכלב: הכלב ממוקם בחלק התחתון של המסך ונע רק על ציר האיקס, זהו הטווח שבו נופלים הרכיבים.
 
